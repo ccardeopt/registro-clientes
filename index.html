@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Clientes — Óptima Ingeniería S.A.S.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:       #185FA5;
+    --blue-dark:  #0C3F72;
+    --blue-light: #E8F1FA;
+    --blue-mid:   #D0E4F5;
+    --accent:     #00A878;
+    --accent-lt:  #E0F5EE;
+    --warn:       #E24B4A;
+    --warn-lt:    #FEF0F0;
+    --text:       #1A1F2E;
+    --text-2:     #52596B;
+    --text-3:     #8B93A5;
+    --border:     #D8DDE8;
+    --border-focus: #185FA5;
+    --bg:         #F4F6FA;
+    --card:       #FFFFFF;
+    --radius:     10px;
+    --shadow:     0 2px 12px rgba(24,95,165,.08);
+    --shadow-lg:  0 8px 32px rgba(24,95,165,.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(12,63,114,.3);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-mark {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,.15);
+    border: 1.5px solid rgba(255,255,255,.3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; color: #fff; font-weight: 400;
+    flex-shrink: 0;
+  }
+  .header-title { color: #fff; }
+  .header-title h1 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .header-title p { font-size: 11px; opacity: .65; margin-top: 1px; }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px; color: rgba(255,255,255,.8);
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--blue-dark);
+    padding: 0 24px 14px;
+  }
+  .progress-inner { max-width: 860px; margin: 0 auto; }
+  .progress-steps {
+    display: flex; gap: 6px;
+  }
+  .ps {
+    flex: 1; height: 3px;
+    background: rgba(255,255,255,.2);
+    border-radius: 2px;
+    transition: background .4s;
+    cursor: default;
+  }
+  .ps.active { background: #fff; }
+  .ps.done { background: var(--accent); }
+  .progress-label {
+    margin-top: 6px;
+    font-size: 11px; color: rgba(255,255,255,.5);
+    display: flex; justify-content: space-between;
+  }
+  .progress-label span { color: rgba(255,255,255,.9); font-weight: 500; }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ── POLICY BANNER ── */
+  .policy-banner {
+    background: var(--blue-light);
+    border: 1px solid var(--blue-mid);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    font-size: 13px; color: var(--text-2);
+    line-height: 1.6;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .policy-banner svg { flex-shrink: 0; margin-top: 1px; }
+  .policy-banner a { color: var(--blue); }
+
+  .policy-toggle {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 14px; color: var(--text);
+  }
+  /* toggle switch */
+  .toggle { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--border); border-radius: 22px;
+    transition: .3s; cursor: pointer;
+  }
+  .slider::before {
+    content: ''; position: absolute;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; left: 3px; top: 3px;
+    transition: .3s; box-shadow: 0 1px 3px rgba(0,0,0,.2);
+  }
+  .toggle input:checked + .slider { background: var(--accent); }
+  .toggle input:checked + .slider::before { transform: translateX(18px); }
+
+  /* ── SECTIONS ── */
+  .form-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .form-section.visible { display: block; animation: fadeUp .35s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    padding: 18px 24px;
+    background: linear-gradient(90deg, var(--blue-light), transparent);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; user-select: none;
+  }
+  .section-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-num.done { background: var(--accent); }
+  .section-title-text h3 { font-size: 15px; font-weight: 600; }
+  .section-title-text p { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+  .section-chevron { margin-left: auto; color: var(--text-3); transition: transform .25s; }
+  .section-header.open .section-chevron { transform: rotate(180deg); }
+
+  .section-body { padding: 24px; display: none; }
+  .section-body.open { display: block; }
+
+  /* ── GRID ── */
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .g1 { grid-template-columns: 1fr; }
+  .span2 { grid-column: span 2; }
+
+  @media (max-width: 600px) {
+    .g2, .g3 { grid-template-columns: 1fr; }
+    .span2 { grid-column: span 1; }
+  }
+
+  /* ── FIELDS ── */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 12px; font-weight: 500; color: var(--text-2);
+    letter-spacing: .01em;
+  }
+  .req::after { content: ' *'; color: var(--warn); }
+
+  .field input, .field select, .field textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    background: #fff;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(24,95,165,.1);
+  }
+  .field input.error, .field select.error { border-color: var(--warn); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B93A5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 36px; }
+
+  .field-hint { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+  .field-error { font-size: 11px; color: var(--warn); margin-top: 2px; display: none; }
+  .field input.error ~ .field-error,
+  .field select.error ~ .field-error { display: block; }
+
+  /* ── RADIO / CHECKBOX GROUPS ── */
+  .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .radio-opt, .check-opt {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer; font-size: 13px;
+    transition: border-color .2s, background .2s;
+    user-select: none;
+  }
+  .radio-opt:hover, .check-opt:hover { border-color: var(--blue); background: var(--blue-light); }
+  .radio-opt input, .check-opt input { accent-color: var(--blue); width: 15px; height: 15px; }
+  .radio-opt.selected, .check-opt.selected { border-color: var(--blue); background: var(--blue-light); }
+
+  /* ── SUBSECTION DIVIDER ── */
+  .sub-label {
+    font-size: 11px; font-weight: 600; color: var(--blue);
+    text-transform: uppercase; letter-spacing: .08em;
+    padding: 14px 0 4px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .sub-label:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+
+  /* ── FILE UPLOAD ── */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 18px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    background: var(--bg);
+    position: relative;
+  }
+  .upload-zone:hover { border-color: var(--blue); background: var(--blue-light); }
+  .upload-zone.has-file { border-color: var(--accent); background: var(--accent-lt); }
+  .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .upload-icon { font-size: 22px; margin-bottom: 4px; }
+  .upload-zone .uz-title { font-size: 13px; font-weight: 500; color: var(--blue); }
+  .upload-zone .uz-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+  .upload-zone .uz-file { font-size: 12px; color: var(--accent); font-weight: 500; margin-top: 4px; display: none; }
+  .upload-zone.has-file .uz-file { display: block; }
+  .upload-zone.has-file .uz-title { display: none; }
+
+  /* ── CONTACTS TABLE ── */
+  .contacts-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .contacts-table th { background: var(--bg); padding: 8px 10px; text-align: left; font-weight: 500; color: var(--text-2); font-size: 12px; border-bottom: 1px solid var(--border); }
+  .contacts-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .contacts-table td input, .contacts-table td select {
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 8px; font-size: 12px; width: 100%;
+    font-family: 'DM Sans', sans-serif; outline: none;
+  }
+  .contacts-table td input:focus, .contacts-table td select:focus { border-color: var(--blue); }
+  .add-row-btn {
+    margin-top: 10px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--blue); font-weight: 500;
+    cursor: pointer; border: none; background: none; padding: 4px 0;
+  }
+  .add-row-btn:hover { opacity: .75; }
+
+  /* ── INFO CALLOUT ── */
+  .callout {
+    background: var(--blue-light);
+    border: 1px solid var(--blue-mid);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px; color: var(--text-2);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: flex; gap: 10px;
+  }
+  .callout svg { flex-shrink: 0; }
+
+  /* ── FINANCIAL FIELDS ── */
+  .money-field { position: relative; }
+  .money-field span {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 12px; color: var(--text-3); pointer-events: none;
+  }
+  .money-field input { padding-left: 36px; }
+
+  /* ── POLICY TEXT ── */
+  .policy-scroll {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    max-height: 130px;
+    overflow-y: auto;
+    font-size: 12px; color: var(--text-2);
+    line-height: 1.7;
+    background: var(--bg);
+    margin-bottom: 14px;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    display: flex; gap: 12px; justify-content: flex-end;
+    padding: 20px 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 11px 26px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; border: none;
+    transition: all .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text-2);
+  }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(24,95,165,.3);
+  }
+  .btn-primary:hover { background: var(--blue-dark); box-shadow: 0 4px 14px rgba(24,95,165,.4); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-success { background: var(--accent); }
+
+  /* ── SUCCESS STATE ── */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 64px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+  }
+  .success-screen.show { display: block; animation: fadeUp .4s ease; }
+  .success-icon {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--accent-lt); border: 3px solid var(--accent);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .success-screen h2 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--text); margin-bottom: 10px; }
+  .success-screen p { font-size: 14px; color: var(--text-2); max-width: 420px; margin: 0 auto 6px; line-height: 1.6; }
+  .radicado {
+    margin-top: 20px;
+    display: inline-block;
+    background: var(--blue-light);
+    border: 1px solid var(--blue-mid);
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-size: 13px; color: var(--blue);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-mark">OI</div>
+    <div class="header-title">
+      <h1>Óptima Ingeniería S.A.S.</h1>
+      <p>Registro de Clientes · OI-SGI-F-0187 V02</p>
+    </div>
+    <div class="header-badge">Formulario seguro</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-steps" id="progressSteps">
+        <div class="ps active"></div>
+        <div class="ps"></div>
+        <div class="ps"></div>
+        <div class="ps"></div>
+        <div class="ps"></div>
+        <div class="ps"></div>
+      </div>
+      <div class="progress-label">
+        <span id="stepLabel">Paso 1 de 6</span>
+        <span id="stepName">Datos generales</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- POLICY BANNER -->
+  <div class="policy-banner">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#185FA5" stroke-width="1.5"/><path d="M12 8v4m0 4h.01" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Al diligenciar este formulario declara que está de acuerdo con nuestra <a href="#">política de tratamiento de datos personales</a>, en cumplimiento con la <strong>Ley 1581 de 2012</strong>. Sus datos serán usados únicamente con fines comerciales y contractuales.</span>
+  </div>
+
+  <label class="policy-toggle">
+    <label class="toggle">
+      <input type="checkbox" id="policyAccept">
+      <span class="slider"></span>
+    </label>
+    <span>Acepto la política de tratamiento de datos personales de Óptima Ingeniería S.A.S.</span>
+  </label>
+
+  <!-- ══ SECCIÓN 1: IDENTIFICACIÓN ══ -->
+  <div class="form-section visible" id="sec1">
+    <div class="section-header open" onclick="toggleSection('sec1')">
+      <div class="section-num" id="num1">1</div>
+      <div class="section-title-text">
+        <h3>Identificación general</h3>
+        <p>Tipo de solicitud, empresa y datos básicos</p>
+      </div>
+      <svg class="section-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="section-body open" id="body1">
+      <div class="grid g3">
+        <div class="field">
+          <label class="req">Tipo de solicitud</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="tipoSolicitud" value="creacion"> Creación</label>
+            <label class="radio-opt"><input type="radio" name="tipoSolicitud" value="actualizacion"> Actualización</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">Tipo de empresa</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="tipoEmpresa" value="natural"> Persona Natural</label>
+            <label class="radio-opt"><input type="radio" name="tipoEmpresa" value="juridica"> Persona Jurídica</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">Tipo de cliente</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="tipoCliente" value="nacional"> Nacional</label>
+            <label class="radio-opt"><input type="radio" name="tipoCliente" value="extranjero"> Extranjero</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <div class="field">
+          <label class="req">Tipo de identificación</label>
+          <select id="tipoId">
+            <option value="">Seleccione...</option>
+            <option>NIT</option>
+            <option>Cédula de ciudadanía</option>
+            <option>Pasaporte</option>
+            <option>Cédula de extranjería</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="req">Número NIT o CC</label>
+          <input type="text" id="nit" placeholder="Ej: 900.000.000-1">
+        </div>
+        <div class="field span2">
+          <label class="req">Razón social o nombre completo</label>
+          <input type="text" id="razonSocial" placeholder="Nombre o razón social completa">
+        </div>
+        <div class="field">
+          <label>¿Es PEP (Persona Expuesta Políticamente)?</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="pep" value="no" checked> No</label>
+            <label class="radio-opt"><input type="radio" name="pep" value="si"> Sí</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Nombre del asesor Óptima Ingeniería</label>
+          <input type="text" placeholder="Nombre del asesor comercial">
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-primary" onclick="goNext(1)">Siguiente <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN 2: DATOS EMPRESA ══ -->
+  <div class="form-section" id="sec2">
+    <div class="section-header" onclick="toggleSection('sec2')">
+      <div class="section-num" id="num2">2</div>
+      <div class="section-title-text">
+        <h3>Datos de la empresa</h3>
+        <p>Ubicación, contacto y régimen tributario</p>
+      </div>
+      <svg class="section-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="section-body" id="body2">
+      <div class="grid g3">
+        <div class="field">
+          <label class="req">País</label>
+          <select><option>Colombia</option><option>Otro</option></select>
+        </div>
+        <div class="field">
+          <label class="req">Departamento</label>
+          <input type="text" placeholder="Ej: Antioquia">
+        </div>
+        <div class="field">
+          <label class="req">Ciudad</label>
+          <input type="text" placeholder="Ej: Medellín">
+        </div>
+        <div class="field span2">
+          <label class="req">Dirección</label>
+          <input type="text" placeholder="Sin tildes ni caracteres especiales">
+        </div>
+        <div class="field">
+          <label class="req">Antigüedad empresa</label>
+          <select>
+            <option value="">Seleccione...</option>
+            <option>Menos de 1 año</option>
+            <option>1 - 3 años</option>
+            <option>3 - 5 años</option>
+            <option>Más de 5 años</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="req">Celular</label>
+          <input type="tel" placeholder="300 000 0000">
+        </div>
+        <div class="field">
+          <label class="req">Teléfono fijo</label>
+          <input type="tel" placeholder="604 000 0000">
+        </div>
+        <div class="field">
+          <label class="req">Correo corporativo</label>
+          <input type="email" placeholder="contacto@empresa.com">
+        </div>
+        <div class="field">
+          <label class="req">Correo facturación electrónica</label>
+          <input type="email" placeholder="facturacion@empresa.com">
+        </div>
+        <div class="field">
+          <label>Página web</label>
+          <input type="url" placeholder="https://www.empresa.com">
+        </div>
+      </div>
+
+      <div class="grid g3" style="margin-top:16px">
+        <div class="field">
+          <label class="req">Tipo de actividad</label>
+          <input type="text" placeholder="Actividad económica principal">
+        </div>
+        <div class="field">
+          <label class="req">Código CIIU</label>
+          <input type="text" placeholder="Ej: 4321">
+        </div>
+        <div class="field">
+          <label class="req">Régimen tributario</label>
+          <select>
+            <option value="">Seleccione...</option>
+            <option>Responsable de IVA</option>
+            <option>No responsable de IVA</option>
+            <option>Gran contribuyente</option>
+            <option>Autorretenedor</option>
+            <option>Régimen simple</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="req">Condiciones de pago</label>
+          <select>
+            <option value="">Seleccione...</option>
+            <option>Contado</option>
+            <option>30 días</option>
+            <option>45 días</option>
+            <option>60 días</option>
+            <option>90 días</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="req">Moneda de facturación</label>
+          <select>
+            <option>COP — Peso colombiano</option>
+            <option>USD — Dólar americano</option>
+            <option>EUR — Euro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="req">Cupo de crédito ofrecido</label>
+          <div class="money-field">
+            <span>$</span>
+            <input type="text" placeholder="Sin puntos ni comas">
+          </div>
+          <span class="field-hint">Ingrese solo números</span>
+        </div>
+        <div class="field">
+          <label class="req">¿Maneja pronto pago?</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="prontoPago" value="si"> Sí</label>
+            <label class="radio-opt"><input type="radio" name="prontoPago" value="no"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">¿Posee certificación ISO?</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="iso" value="si"> Sí</label>
+            <label class="radio-opt"><input type="radio" name="iso" value="no"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">¿Tiene políticas de garantía?</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="garantia" value="si"> Sí</label>
+            <label class="radio-opt"><input type="radio" name="garantia" value="no"> No</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:16px">
+        <div class="field">
+          <label>Sucursal</label>
+          <select>
+            <option>001 — Principal</option>
+            <option>002 — Sucursal 2</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Descripción sucursal</label>
+          <input type="text" placeholder="Ej: CCIAL, Oficina principal">
+        </div>
+        <div class="field span2">
+          <label>Observaciones / Procedimientos especiales de facturación</label>
+          <textarea placeholder="Fechas de corte, anexos de actas de entrega, etc."></textarea>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goPrev(2)">← Anterior</button>
+        <button class="btn btn-primary" onclick="goNext(2)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN 3: CONTACTOS ══ -->
+  <div class="form-section" id="sec3">
+    <div class="section-header" onclick="toggleSection('sec3')">
+      <div class="section-num" id="num3">3</div>
+      <div class="section-title-text">
+        <h3>Contactos de la empresa</h3>
+        <p>Representante legal, contabilidad, cartera, logística</p>
+      </div>
+      <svg class="section-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="section-body" id="body3">
+
+      <div class="callout">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#185FA5" stroke-width="1.5"/><path d="M12 8v4m0 4h.01" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Registre al menos el Representante Legal. Puede agregar contactos adicionales de logística, cartera, comercial y contaduría.
+      </div>
+
+      <table class="contacts-table" id="contactsTable">
+        <thead>
+          <tr>
+            <th>Nombre completo</th>
+            <th>Documento</th>
+            <th>Tipo de contacto</th>
+            <th>Correo electrónico</th>
+            <th>Celular</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="contactsBody">
+          <tr>
+            <td><input type="text" placeholder="Nombre"></td>
+            <td><input type="text" placeholder="CC o NIT"></td>
+            <td>
+              <select>
+                <option>Representante Legal</option>
+                <option>Rep. Legal Suplente</option>
+                <option>Contacto Logística</option>
+                <option>Contacto Cartera</option>
+                <option>Contacto Comercial</option>
+                <option>Contacto Contador</option>
+                <option>Contacto Administrativo</option>
+                <option>Contacto Tesorería</option>
+              </select>
+            </td>
+            <td><input type="email" placeholder="correo@empresa.com"></td>
+            <td><input type="tel" placeholder="300 000 0000"></td>
+            <td><button onclick="removeRow(this)" style="background:none;border:none;cursor:pointer;color:#E24B4A;font-size:16px;">✕</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn" onclick="addContactRow()">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#185FA5" stroke-width="1.5"/><path d="M12 8v8m-4-4h8" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Agregar contacto
+      </button>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goPrev(3)">← Anterior</button>
+        <button class="btn btn-primary" onclick="goNext(3)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN 4: REFERENCIAS ══ -->
+  <div class="form-section" id="sec4">
+    <div class="section-header" onclick="toggleSection('sec4')">
+      <div class="section-num" id="num4">4</div>
+      <div class="section-title-text">
+        <h3>Referencias comerciales y bancarias</h3>
+        <p>Proveedores de referencia y datos bancarios</p>
+      </div>
+      <svg class="section-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="section-body" id="body4">
+
+      <p class="sub-label">Referencias comerciales</p>
+      <table class="contacts-table" id="refComTable">
+        <thead>
+          <tr><th>Nombre</th><th>Razón social</th><th>Correo electrónico</th><th>Teléfono</th><th></th></tr>
+        </thead>
+        <tbody id="refComBody">
+          <tr>
+            <td><input type="text" placeholder="Nombre contacto"></td>
+            <td><input type="text" placeholder="Empresa"></td>
+            <td><input type="email" placeholder="correo@ref.com"></td>
+            <td><input type="tel" placeholder="Teléfono"></td>
+            <td><button onclick="removeRow(this)" style="background:none;border:none;cursor:pointer;color:#E24B4A;font-size:16px;">✕</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn" onclick="addRefComRow()">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#185FA5" stroke-width="1.5"/><path d="M12 8v8m-4-4h8" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Agregar referencia comercial
+      </button>
+
+      <p class="sub-label" style="margin-top:20px">Referencias bancarias <span style="color:var(--warn)">*</span></p>
+      <div class="callout" style="margin-bottom:12px">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#185FA5" stroke-width="1.5"/><path d="M12 8v4m0 4h.01" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        La primera cuenta bancaria registrada será tomada como cuenta principal para pagos.
+      </div>
+      <table class="contacts-table" id="refBanTable">
+        <thead>
+          <tr><th>Banco</th><th>Tipo de cuenta</th><th>Número de cuenta</th><th>Titular</th><th></th></tr>
+        </thead>
+        <tbody id="refBanBody">
+          <tr>
+            <td><input type="text" placeholder="Nombre del banco"></td>
+            <td><select><option>Ahorros</option><option>Corriente</option></select></td>
+            <td><input type="text" placeholder="Número de cuenta"></td>
+            <td><input type="text" placeholder="Titular de la cuenta"></td>
+            <td><button onclick="removeRow(this)" style="background:none;border:none;cursor:pointer;color:#E24B4A;font-size:16px;">✕</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn" onclick="addRefBanRow()">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#185FA5" stroke-width="1.5"/><path d="M12 8v8m-4-4h8" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Agregar referencia bancaria
+      </button>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goPrev(4)">← Anterior</button>
+        <button class="btn btn-primary" onclick="goNext(4)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN 5: INFORMACIÓN FINANCIERA ══ -->
+  <div class="form-section" id="sec5">
+    <div class="section-header" onclick="toggleSection('sec5')">
+      <div class="section-num" id="num5">5</div>
+      <div class="section-title-text">
+        <h3>Información financiera</h3>
+        <p>Balances y composición accionaria</p>
+      </div>
+      <svg class="section-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="section-body" id="body5">
+      <div class="grid g3">
+        <div class="field">
+          <label class="req">Activo corriente</label>
+          <div class="money-field"><span>$</span><input type="text" placeholder="Sin puntos ni comas"></div>
+        </div>
+        <div class="field">
+          <label class="req">Activo total</label>
+          <div class="money-field"><span>$</span><input type="text" placeholder="Sin puntos ni comas"></div>
+        </div>
+        <div class="field">
+          <label class="req">Pasivo corriente</label>
+          <div class="money-field"><span>$</span><input type="text" placeholder="Sin puntos ni comas"></div>
+        </div>
+        <div class="field">
+          <label class="req">Pasivo total</label>
+          <div class="money-field"><span>$</span><input type="text" placeholder="Sin puntos ni comas"></div>
+        </div>
+        <div class="field">
+          <label class="req">Patrimonio</label>
+          <div class="money-field"><span>$</span><input type="text" placeholder="Sin puntos ni comas"></div>
+        </div>
+        <div class="field">
+          <label class="req">Moneda</label>
+          <select><option>COP — Peso colombiano</option><option>USD — Dólar americano</option></select>
+        </div>
+      </div>
+
+      <p class="sub-label" style="margin-top:20px">Composición accionaria <span style="color:var(--warn)">*</span></p>
+      <div class="field" style="margin-top:8px">
+        <label class="req">Certificado firmado de composición accionaria</label>
+        <div class="upload-zone" id="uz-accionaria">
+          <input type="file" accept=".pdf,.jpg,.png" onchange="fileSelected(this,'uz-accionaria')">
+          <div class="upload-icon">📎</div>
+          <div class="uz-title">Suelte aquí o haga clic para seleccionar</div>
+          <div class="uz-sub">PDF, JPG o PNG · Máx. 10 MB</div>
+          <div class="uz-file"></div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goPrev(5)">← Anterior</button>
+        <button class="btn btn-primary" onclick="goNext(5)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN 6: DOCUMENTOS ══ -->
+  <div class="form-section" id="sec6">
+    <div class="section-header" onclick="toggleSection('sec6')">
+      <div class="section-num" id="num6">6</div>
+      <div class="section-title-text">
+        <h3>Documentos adjuntos y firma</h3>
+        <p>RUT, cédula representante, SAGRILAFT y más</p>
+      </div>
+      <svg class="section-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="section-body" id="body6">
+
+      <div class="callout">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#185FA5" stroke-width="1.5"/><path d="M12 8v4m0 4h.01" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Nombre cada archivo con el formato: <strong>NIT_NombreDocumento</strong>. Ej: <em>9001234567_RUT.pdf</em>
+      </div>
+
+      <div class="grid g3">
+        <div class="field">
+          <label class="req">RUT actualizado</label>
+          <div class="upload-zone" id="uz-rut">
+            <input type="file" accept=".pdf,.jpg,.png" onchange="fileSelected(this,'uz-rut')">
+            <div class="upload-icon">🗂️</div>
+            <div class="uz-title">Subir RUT</div>
+            <div class="uz-sub">PDF · Máx. 10 MB</div>
+            <div class="uz-file"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">Certificado de Existencia y Rep. Legal</label>
+          <div class="upload-zone" id="uz-cerl">
+            <input type="file" accept=".pdf" onchange="fileSelected(this,'uz-cerl')">
+            <div class="upload-icon">📄</div>
+            <div class="uz-title">Subir certificado</div>
+            <div class="uz-sub">PDF · Vigencia máx. 30 días</div>
+            <div class="uz-file"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">Cédula del Representante Legal</label>
+          <div class="upload-zone" id="uz-cedula">
+            <input type="file" accept=".pdf,.jpg,.png" onchange="fileSelected(this,'uz-cedula')">
+            <div class="upload-icon">🪪</div>
+            <div class="uz-title">Subir cédula</div>
+            <div class="uz-sub">PDF o imagen · Ambas caras</div>
+            <div class="uz-file"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">EEFF y notas — vigencia fiscal anterior</label>
+          <div class="upload-zone" id="uz-eeff">
+            <input type="file" accept=".pdf,.xlsx,.xls" onchange="fileSelected(this,'uz-eeff')">
+            <div class="upload-icon">📊</div>
+            <div class="uz-title">Subir EEFF</div>
+            <div class="uz-sub">PDF o Excel</div>
+            <div class="uz-file"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">Autorización consulta SAGRILAFT</label>
+          <div class="upload-zone" id="uz-sagrilaft">
+            <input type="file" accept=".pdf" onchange="fileSelected(this,'uz-sagrilaft')">
+            <div class="upload-icon">🔏</div>
+            <div class="uz-title">Subir SAGRILAFT</div>
+            <div class="uz-sub">PDF · Firmado por rep. legal</div>
+            <div class="uz-file"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Circular fechas cierre de facturación</label>
+          <div class="upload-zone" id="uz-cierre">
+            <input type="file" accept=".pdf,.docx" onchange="fileSelected(this,'uz-cierre')">
+            <div class="upload-icon">📅</div>
+            <div class="uz-title">Subir circular</div>
+            <div class="uz-sub">PDF o Word · Si aplica</div>
+            <div class="uz-file"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sub-label" style="margin-top:24px">Firma del Representante Legal</p>
+      <div class="grid g2" style="margin-top:8px">
+        <div class="field">
+          <label class="req">Firma escaneada o imagen</label>
+          <div class="upload-zone" id="uz-firma">
+            <input type="file" accept=".pdf,.jpg,.png" onchange="fileSelected(this,'uz-firma')">
+            <div class="upload-icon">✍️</div>
+            <div class="uz-title">Adjuntar firma</div>
+            <div class="uz-sub">JPG, PNG o PDF</div>
+            <div class="uz-file"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="req">Nombre completo del Representante Legal</label>
+          <input type="text" id="firmaName" placeholder="Nombre completo" style="margin-top:8px">
+          <div class="policy-scroll" style="margin-top:14px">
+            De conformidad con lo dispuesto en la Ley Estatutaria 1581 de 2012, los datos personales que se obtengan a través de los vínculos contractuales celebrados con ÓPTIMA INGENIERÍA S.A.S. serán compilados, almacenados, consultados, usados, compartidos, intercambiados, transmitidos y transferidos en bases de datos, destinadas a: mantener comunicación eficiente en los vínculos contractuales; dar cumplimiento a las obligaciones contraídas; informar modificaciones internas; evaluar la calidad de los servicios y transmitir ofertas de servicios. Los datos serán tratados hasta la terminación del vínculo contractual y durante 20 años adicionales. Usted tiene derecho a acceder, corregir, actualizar o solicitar la supresión de sus datos mediante escrito dirigido a ÓPTIMA INGENIERÍA S.A.S.
+          </div>
+          <label class="check-opt" id="privacyCheck" style="margin-top:6px">
+            <input type="checkbox" id="privacyCB"> Confirmo haber leído y acepto la política de tratamiento de datos personales
+          </label>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="goPrev(6)">← Anterior</button>
+        <button class="btn btn-success btn-primary" onclick="submitForm()">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Guardar y enviar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg width="32" height="32" fill="none" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7" stroke="#00A878" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>¡Registro enviado exitosamente!</h2>
+    <p>El equipo de Óptima Ingeniería revisará su información y documentación. Nos pondremos en contacto con usted en los próximos días hábiles.</p>
+    <p style="margin-top:6px;font-size:13px;color:var(--text-3)">Guarde su número de radicado como referencia.</p>
+    <div class="radicado">Radicado: OI-<span id="radicadoNum"></span></div>
+  </div>
+
+</main>
+
+<script>
+const stepNames = ['','Datos generales','Datos empresa','Contactos','Referencias','Info financiera','Documentos'];
+let currentStep = 1;
+
+function updateProgress(step) {
+  currentStep = step;
+  const steps = document.querySelectorAll('.ps');
+  steps.forEach((s, i) => {
+    s.classList.remove('active','done');
+    if (i + 1 < step) s.classList.add('done');
+    else if (i + 1 === step) s.classList.add('active');
+  });
+  document.getElementById('stepLabel').textContent = `Paso ${step} de 6`;
+  document.getElementById('stepName').textContent = stepNames[step];
+}
+
+function toggleSection(id) {
+  const header = document.querySelector(`#${id} .section-header`);
+  const body = document.querySelector(`#${id} .section-body`);
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+function showSection(n) {
+  const sec = document.getElementById('sec' + n);
+  sec.classList.add('visible');
+  const header = sec.querySelector('.section-header');
+  const body = sec.querySelector('.section-body');
+  header.classList.add('open');
+  body.classList.add('open');
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  updateProgress(n);
+}
+
+function markDone(n) {
+  const num = document.getElementById('num' + n);
+  if (num) { num.classList.add('done'); num.innerHTML = '✓'; }
+}
+
+function goNext(current) {
+  markDone(current);
+  const header = document.querySelector(`#sec${current} .section-header`);
+  const body = document.querySelector(`#sec${current} .section-body`);
+  header.classList.remove('open');
+  body.classList.remove('open');
+  if (current < 6) showSection(current + 1);
+}
+
+function goPrev(current) {
+  const header = document.querySelector(`#sec${current} .section-header`);
+  const body = document.querySelector(`#sec${current} .section-body`);
+  header.classList.remove('open');
+  body.classList.remove('open');
+  const prevSec = document.getElementById('sec' + (current - 1));
+  const ph = prevSec.querySelector('.section-header');
+  const pb = prevSec.querySelector('.section-body');
+  ph.classList.add('open');
+  pb.classList.add('open');
+  prevSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  updateProgress(current - 1);
+}
+
+function fileSelected(input, zoneId) {
+  const zone = document.getElementById(zoneId);
+  const file = input.files[0];
+  if (file) {
+    zone.classList.add('has-file');
+    zone.querySelector('.uz-file').textContent = '✓ ' + file.name;
+  }
+}
+
+function removeRow(btn) {
+  const row = btn.closest('tr');
+  const tbody = row.parentElement;
+  if (tbody.rows.length > 1) row.remove();
+}
+
+function addContactRow() {
+  const tbody = document.getElementById('contactsBody');
+  const row = tbody.rows[0].cloneNode(true);
+  row.querySelectorAll('input').forEach(i => i.value = '');
+  tbody.appendChild(row);
+}
+
+function addRefComRow() {
+  const tbody = document.getElementById('refComBody');
+  const row = tbody.rows[0].cloneNode(true);
+  row.querySelectorAll('input').forEach(i => i.value = '');
+  tbody.appendChild(row);
+}
+
+function addRefBanRow() {
+  const tbody = document.getElementById('refBanBody');
+  const row = tbody.rows[0].cloneNode(true);
+  row.querySelectorAll('input').forEach(i => i.value = '');
+  tbody.appendChild(row);
+}
+
+// Radio opts styling
+document.addEventListener('change', e => {
+  if (e.target.type === 'radio') {
+    const group = e.target.closest('.radio-group');
+    if (group) {
+      group.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+      e.target.closest('.radio-opt').classList.add('selected');
+    }
+  }
+});
+
+function submitForm() {
+  const privacy = document.getElementById('privacyCB');
+  if (!privacy.checked) {
+    alert('Por favor confirme haber leído y aceptado la política de tratamiento de datos para continuar.');
+    return;
+  }
+  // Hide all sections
+  document.querySelectorAll('.form-section').forEach(s => s.style.display = 'none');
+  document.querySelector('.policy-banner').style.display = 'none';
+  document.querySelector('.policy-toggle').style.display = 'none';
+  // Show success
+  const ss = document.getElementById('successScreen');
+  ss.classList.add('show');
+  document.getElementById('radicadoNum').textContent = Math.floor(100000 + Math.random() * 900000);
+  // Update progress to complete
+  document.querySelectorAll('.ps').forEach(s => { s.classList.remove('active'); s.classList.add('done'); });
+  document.getElementById('stepLabel').textContent = 'Completado';
+  document.getElementById('stepName').textContent = 'Registro enviado';
+  ss.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Init
+updateProgress(1);
+</script>
+</body>
+</html>
